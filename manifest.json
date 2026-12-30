@@ -1,0 +1,1 @@
+{"name":"Louis ESP8684","version":"1.0","builds":[{"chipFamily":"ESP32-C2","parts":[{"path":"merged.bin","offset":0}]}]}
