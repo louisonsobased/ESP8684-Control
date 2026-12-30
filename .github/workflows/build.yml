@@ -1,0 +1,28 @@
+name: Compiler ESP8684
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.4.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler et fusionner
+        shell: bash
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py set-target esp32c2
+          idf.py build
+          cd build
+          python -m esptool --chip esp32c2 merge_bin -o merged.bin @flash_args
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESP8684-firmware
+          path: build/merged.bin
